@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08432f">
+<meta name="description" content="Apostila interativa de Enfermagem Cirúrgica e perioperatório. Material de apoio ao estudo.">
+<meta name="color-scheme" content="light">
+<title>Enfermagem Cirúrgica — Apostila Interativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f5f7f6;
+    --panel: #ffffff;
+    --ink: #16241f;
+    --ink-soft: #4b5c55;
+    --line: #dde5e1;
+    --teal: #0b6e4f;
+    --teal-deep: #08432f;
+    --teal-mist: #e6f0ec;
+    --steel: #2c4a5e;
+    --steel-mist: #e8eef2;
+    --alert: #b3401f;
+    --alert-mist: #fbe9e2;
+    --gold: #b8873a;
+    --gold-mist: #fbf1de;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:Georgia, 'Times New Roman', serif; letter-spacing:-0.01em; margin:0;}
+  code, .mono{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', monospace;}
+
+  /* ===== Layout shell ===== */
+  .app{display:flex; min-height:100vh;}
+  .sidebar{
+    width:250px; flex-shrink:0; background:var(--teal-deep); color:#eaf3ee;
+    position:sticky; top:0; height:100vh; overflow-y:auto; padding:22px 0 30px;
+  }
+  .brand{padding:0 20px 18px; border-bottom:1px solid rgba(255,255,255,0.12); margin-bottom:10px;}
+  .brand .eyebrow{font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:#9fc9b6;}
+  .brand h1{font-size:22px; color:#fff; margin-top:4px; line-height:1.15;}
+  .navlist{display:flex; flex-direction:column; padding:6px 10px;}
+  .navlist button{
+    all:unset; cursor:pointer; padding:10px 12px; border-radius:9px; font-size:14.5px;
+    color:#cfe3d8; display:flex; gap:10px; align-items:baseline; margin-bottom:2px;
+  }
+  .navlist button .n{font-family:'JetBrains Mono',monospace; font-size:11px; color:#6fa98d; width:18px; flex-shrink:0;}
+  .navlist button:hover{background:rgba(255,255,255,0.06); color:#fff;}
+  .navlist button.active{background:#0b6e4f; color:#fff; font-weight:600;}
+  .navlist button.active .n{color:#bfe6d4;}
+
+  main{flex:1; min-width:0; padding:44px 52px 100px; max-width:980px;}
+  .section{display:none; animation:fade .25s ease;}
+  .section.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+
+  .kicker{font-family:'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size:12px; color:var(--teal); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:8px;}
+  .section h2{font-size:32px; color:var(--teal-deep); margin-bottom:6px;}
+  .section .lede{color:var(--ink-soft); font-size:16px; max-width:640px; margin-bottom:30px;}
+
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin-bottom:18px;
+  }
+  .card h3{font-size:18px; color:var(--teal-deep); margin-bottom:10px;}
+  .card h4{font-size:15px; color:var(--steel); margin-bottom:6px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:820px){
+    .grid2,.grid3{grid-template-columns:1fr;}
+    main{padding:22px 16px 90px;}
+    .app{flex-direction:column;}
+    .sidebar{
+      position:sticky; top:0; z-index:50; height:auto; width:100%;
+      padding:12px 0; overflow-x:auto; overflow-y:hidden;
+      display:flex; align-items:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.15);
+    }
+    .brand{display:none;}
+    .navlist{flex-direction:row; padding:0 12px; flex-wrap:nowrap;}
+    .navlist button{flex-shrink:0; white-space:nowrap; padding:8px 12px; margin-right:6px; margin-bottom:0;}
+    .navlist button .n{display:none;}
+    .flip-grid{grid-template-columns:repeat(2,1fr) !important;}
+    .aldrete-total{flex-direction:column; align-items:flex-start; gap:10px;}
+    .aldrete-total .verdict{text-align:left;}
+  }
+
+  ul.clean{margin:0; padding-left:20px;}
+  ul.clean li{margin-bottom:6px;}
+
+  .tag{display:inline-block; font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:99px; background:var(--teal-mist); color:var(--teal-deep); margin-right:6px;}
+  .tag.alert{background:var(--alert-mist); color:var(--alert);}
+  .tag.gold{background:var(--gold-mist); color:#8a611f;}
+  .tag.steel{background:var(--steel-mist); color:var(--steel);}
+
+  table{width:100%; border-collapse:collapse; font-size:14.5px;}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{color:var(--ink-soft); font-weight:600; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em;}
+  tr:last-child td{border-bottom:none;}
+
+  /* accordion */
+  .acc-item{border:1px solid var(--line); border-radius:11px; margin-bottom:10px; overflow:hidden;}
+  .acc-head{all:unset; cursor:pointer; display:flex; justify-content:space-between; align-items:center; width:100%; padding:14px 16px; background:var(--teal-mist); font-weight:600; color:var(--teal-deep); box-sizing:border-box;}
+  .acc-head .arrow{transition:transform .2s;}
+  .acc-item.open .acc-head .arrow{transform:rotate(180deg);}
+  .acc-body{max-height:0; overflow:hidden; transition:max-height .28s ease;}
+  .acc-body-inner{padding:16px;}
+  .acc-item.open .acc-body{max-height:1200px;}
+
+  /* clinical box */
+  .clinical{border-left:4px solid var(--gold); background:var(--gold-mist); border-radius:0 10px 10px 0; padding:16px 18px; margin:16px 0;}
+  .clinical .lbl{font-weight:700; color:#8a611f; font-size:13px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+  .danger{border-left:4px solid var(--alert); background:var(--alert-mist); border-radius:0 10px 10px 0; padding:16px 18px; margin:16px 0;}
+  .danger .lbl{font-weight:700; color:var(--alert); font-size:13px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+  .practice{border-left:4px solid var(--teal); background:var(--teal-mist); border-radius:0 10px 10px 0; padding:16px 18px; margin:16px 0;}
+  .practice .lbl{font-weight:700; color:var(--teal-deep); font-size:13px; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+
+  /* checklist */
+  .check-row{display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px dashed var(--line);}
+  .check-row:last-child{border-bottom:none;}
+  .check-row input{margin-top:3px; width:17px; height:17px; accent-color:var(--teal);}
+  .check-row label{cursor:pointer; font-size:14.5px;}
+  .check-row.done label{text-decoration:line-through; color:#95a39d;}
+  .progress-wrap{height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin:6px 0 18px;}
+  .progress-bar{height:100%; background:var(--teal); width:0%; transition:width .3s;}
+
+  /* flip cards */
+  .flip-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:820px){.flip-grid{grid-template-columns:repeat(2,1fr);}}
+  .flip-card{perspective:1000px; height:120px; cursor:pointer;}
+  .flip-inner{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d;}
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:11px; display:flex; align-items:center; justify-content:center; text-align:center; padding:10px; font-size:14px; font-weight:600;}
+  .flip-front{background:var(--steel-mist); color:var(--steel);}
+  .flip-back{background:var(--steel); color:#fff; transform:rotateY(180deg); font-weight:500; font-size:13px;}
+
+  /* aldrete calculator */
+  .aldrete-row{display:grid; grid-template-columns:170px 1fr; gap:14px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line);}
+  .aldrete-row:last-of-type{border-bottom:none;}
+  .opt-group{display:flex; gap:8px; flex-wrap:wrap;}
+  .opt-group button{all:unset; cursor:pointer; font-size:13px; padding:7px 12px; border-radius:8px; border:1px solid var(--line); color:var(--ink-soft);}
+  .opt-group button.sel{background:var(--teal); color:#fff; border-color:var(--teal); font-weight:600;}
+  .aldrete-total{display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding:16px 18px; border-radius:12px; background:var(--teal-deep); color:#fff;}
+  .aldrete-total .score{font-family:'Fraunces',serif; font-size:38px; font-weight:700;}
+  .aldrete-total .verdict{font-size:14px; max-width:340px; text-align:right;}
+
+  /* quiz */
+  .quiz-q{margin-bottom:22px; padding-bottom:20px; border-bottom:1px solid var(--line);}
+  .quiz-q:last-child{border:none;}
+  .quiz-q p.prompt{font-weight:600; margin-bottom:10px;}
+  .quiz-opts button{all:unset; display:block; cursor:pointer; width:100%; padding:10px 14px; border:1px solid var(--line); border-radius:9px; margin-bottom:7px; font-size:14px; box-sizing:border-box;}
+  .quiz-opts button:hover{background:var(--teal-mist);}
+  .quiz-opts button.correct{background:#e2f3e8; border-color:#2e9e5b; color:#1c6e3d; font-weight:600;}
+  .quiz-opts button.wrong{background:var(--alert-mist); border-color:var(--alert); color:var(--alert); font-weight:600;}
+  .quiz-fb{font-size:13.5px; color:var(--ink-soft); margin-top:6px; display:none;}
+
+  /* case study */
+  .case-block{background:#fbfaf6; border:1px solid #ecd8b0; border-radius:12px; padding:18px 20px; margin-bottom:14px;}
+  .case-block .lbl{font-family:'JetBrains Mono',monospace; font-size:11px; color:#8a611f; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;}
+
+  .toc-jump{font-size:13px; color:var(--teal); cursor:pointer; text-decoration:underline;}
+
+  /* POP quick-reference */
+  .pop-cat{margin-bottom:26px;}
+  .pop-cat > h3{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--line);}
+  .pop-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  @media (max-width:820px){.pop-grid{grid-template-columns:1fr;}}
+  .pop-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition:opacity .15s;}
+  .pop-card.urgent{border-left:4px solid var(--alert); background:var(--alert-mist);}
+  .pop-card h4{font-size:14.5px; color:var(--teal-deep); margin-bottom:8px; display:flex; align-items:center; gap:8px;}
+  .pop-card.urgent h4{color:var(--alert);}
+  .pop-card ol, .pop-card ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-soft);}
+  .pop-card ol li, .pop-card ul li{margin-bottom:4px;}
+  .pop-card .pop-tag{font-size:10px; text-transform:uppercase; letter-spacing:.06em; background:var(--teal-mist); color:var(--teal-deep); padding:2px 7px; border-radius:99px; font-weight:700;}
+  .pop-card.urgent .pop-tag{background:#fff; color:var(--alert);}
+  .pop-card.hidden{display:none;}
+  .pop-link-btn{all:unset; cursor:pointer; display:inline-block; margin-top:10px; font-size:12.5px; font-weight:700; color:var(--teal); border-bottom:1px solid var(--teal);}
+  .pop-card.urgent .pop-link-btn{color:var(--alert); border-color:var(--alert);}
+  footer.note{margin-top:50px; font-size:12.5px; color:#8a988f; border-top:1px solid var(--line); padding-top:16px;}
+
+  .disclaimer-top{
+    background:var(--alert-mist); border:1px solid #e3b79e; border-left:4px solid var(--alert);
+    border-radius:10px; padding:12px 16px; font-size:13.5px; color:#7a2e14; margin-bottom:28px;
+  }
+  .disclaimer-top b{color:var(--alert);}
+  .ref-note{font-size:12px; color:var(--ink-soft); font-style:italic; margin-top:8px;}
+
+  /* ===== GitHub Pages / accessibility / print ===== */
+  .skip-link{
+    position:fixed; left:12px; top:-60px; z-index:9999;
+    background:#fff; color:var(--teal-deep); padding:10px 14px;
+    border:2px solid var(--teal); border-radius:8px; font-weight:700;
+    text-decoration:none; transition:top .2s;
+  }
+  .skip-link:focus{top:12px;}
+  button:focus-visible, input:focus-visible, a:focus-visible{
+    outline:3px solid #f0b84b; outline-offset:2px;
+  }
+  .mobile-hint{display:none;}
+  @media (max-width:820px){
+    .mobile-hint{
+      display:block; font-size:12px; color:#6f7f77;
+      padding:0 12px 6px; white-space:nowrap;
+    }
+    .sidebar{padding-bottom:6px !important;}
+    main{width:100%;}
+    .card{padding:18px 16px;}
+    table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    .aldrete-row{grid-template-columns:1fr;}
+  }
+  @media print{
+    :root{--bg:#fff; --panel:#fff; --ink:#111; --ink-soft:#333; --line:#ccc;}
+    body{background:#fff; font-size:11pt;}
+    .sidebar,.skip-link,.mobile-hint,.disclaimer-top,
+    .progress-wrap,#pop-search,.pop-link-btn{display:none !important;}
+    .app{display:block;}
+    main{max-width:none; padding:0;}
+    .section{display:block !important; animation:none; break-before:auto;}
+    .section:not(:first-of-type){break-before:page;}
+    .card,.clinical,.danger,.practice,.case-block{break-inside:avoid;}
+    .flip-card{break-inside:avoid;}
+    .acc-body{max-height:none !important;}
+    .acc-item{break-inside:avoid;}
+    footer.note{margin-top:20px;}
+  }
+
+</style>
+</head>
+<body>
+<noscript><div style="padding:14px;background:#fbe9e2;color:#7a2e14;font-weight:600;text-align:center;">Este material usa JavaScript para navegação e recursos interativos. Ative o JavaScript no navegador para utilizar a apostila.</div></noscript>
+<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+<div class="app">
+  <nav class="sidebar">
+    <div class="brand">
+      <div class="eyebrow">Enfermagem · Perioperatório</div>
+      <h1>Centro<br>Cirúrgico</h1>
+    </div>
+    <div class="navlist" id="navlist"></div><div class="mobile-hint">Deslize para navegar entre os módulos</div>
+  </nav>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <div class="disclaimer-top">
+      <b>⚠ Material de apoio ao estudo.</b> Não substitui o protocolo institucional, a supervisão do preceptor ou o julgamento clínico da equipe. Valores de referência podem variar por laboratório/instituição — sempre confirme antes de aplicar na prática.
+    </div>
+
+    <!-- 0. VISÃO GERAL -->
+    <section class="section" id="sec-0">
+      <div class="kicker">Módulo 01</div>
+      <h2>Evolução e Classificações Cirúrgicas</h2>
+      <p class="lede">A base conceitual de tudo que vem depois: como a cirurgia se tornou segura, e como classificamos um procedimento antes de decidir a conduta de enfermagem.</p>
+
+      <div class="card">
+        <h3>A tríade que tornou a cirurgia moderna possível</h3>
+        <div class="grid3">
+          <div><span class="tag">1</span><h4>Anestesia</h4><p style="font-size:14px; color:var(--ink-soft)">Permitiu operar sem dor — abriu espaço para procedimentos mais longos e complexos.</p></div>
+          <div><span class="tag">2</span><h4>Antissepsia</h4><p style="font-size:14px; color:var(--ink-soft)">Eliminação de micro-organismos no campo e nas mãos da equipe.</p></div>
+          <div><span class="tag">3</span><h4>Assepsia</h4><p style="font-size:14px; color:var(--ink-soft)">Manutenção de um ambiente livre de contaminação ao longo de todo o ato cirúrgico.</p></div>
+        </div>
+        <div class="practice">
+          <div class="lbl">Por que isso importa na prova</div>
+          Sempre que uma questão pedir "o que tornou a cirurgia segura", a resposta-eixo é <b>Anestesia + Antissepsia + Assepsia</b> — decore essa sequência.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Classificação quanto à finalidade / motivação</h3>
+        <table>
+          <tr><th>Tipo</th><th>O que é</th></tr>
+          <tr><td><b>Curativa</b></td><td>Remove ou trata a causa da doença.</td></tr>
+          <tr><td><b>Paliativa</b></td><td>Alivia sintomas sem curar a doença de base.</td></tr>
+          <tr><td><b>Diagnóstica</b></td><td>Confirma ou investiga um diagnóstico.</td></tr>
+          <tr><td><b>Reconstrutiva (reparadora)</b></td><td>Restaura forma ou função.</td></tr>
+          <tr><td><b>Estética</b></td><td>Modifica a aparência sem indicação funcional.</td></tr>
+          <tr><td><b>Preventiva (profilática)</b></td><td>Evita o desenvolvimento futuro de uma doença.</td></tr>
+        </table>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>Quanto ao grau de urgência</h3>
+          <ul class="clean">
+            <li><b>Eletiva:</b> agendada, sem risco imediato — preparo completo.</li>
+            <li><b>Urgência:</b> precisa ocorrer em horas — janela curta de preparo, mas com tempo para avaliação.</li>
+            <li><b>Emergência:</b> risco iminente de morte — preparo mínimo, atuação imediata.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Quanto ao potencial de contaminação</h3>
+          <ul class="clean">
+            <li><b>Limpa:</b> sem abertura de órgãos contaminados.</li>
+            <li><b>Potencialmente contaminada (limpa-contaminada):</b> abriu órgãos com bactérias, de forma controlada.</li>
+            <li><b>Contaminada:</b> houve contaminação durante a cirurgia.</li>
+            <li><b>Infectada (suja):</b> a infecção já estava presente antes da cirurgia.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="clinical">
+        <div class="lbl">Caso para aplicar</div>
+        <b>Paciente J.M.S., 45 anos</b>, dor abdominal intensa em FID, febre de 38,5°C e leucocitose. Diagnóstico: apendicite aguda sem perfuração, com indicação cirúrgica em janela de poucas horas.
+        <ul class="clean" style="margin-top:10px;">
+          <li><b>Finalidade:</b> curativa — remove o órgão doente.</li>
+          <li><b>Urgência:</b> urgência (não emergência) — há uma janela de horas para preparo, diferente da emergência, que exige atuação imediata sem tempo de preparo completo.</li>
+          <li><b>Contaminação:</b> como não houve perfuração, tende a ser classificada como potencialmente contaminada (o apêndice é aberto, mas de forma controlada); se houvesse perfuração com extravasamento de conteúdo intestinal, passaria a contaminada/infectada.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1. CENTRO CIRÚRGICO -->
+    <section class="section" id="sec-1">
+      <div class="kicker">Módulo 02</div>
+      <h2>O Centro Cirúrgico: Áreas, Ambiente e Equipe</h2>
+      <p class="lede">Quem faz o quê, e por que o espaço físico é dividido em zonas com regras diferentes de circulação.</p>
+
+      <div class="card">
+        <h3>As três áreas</h3>
+        <table>
+          <tr><th>Área</th><th>Características</th></tr>
+          <tr><td><b>Irrestrita</b></td><td>Circulação livre de pessoas — recepção, vestiários de entrada.</td></tr>
+          <tr><td><b>Semirrestrita</b></td><td>Circulação controlada — corredores internos, SRPA (área semirrestrita).</td></tr>
+          <tr><td><b>Restrita (sala cirúrgica)</b></td><td>Paramentação completa obrigatória — asepsia máxima.</td></tr>
+        </table>
+        <div class="practice"><div class="lbl">Detalhe que cai em prova</div>A <b>SRPA é área semirrestrita</b>, não restrita — não exige a mesma paramentação da sala cirúrgica.</div>
+      </div>
+
+      <div class="card">
+        <h3>Controles ambientais da sala cirúrgica</h3>
+        <div class="grid2">
+          <div><h4>Climatização</h4><p style="font-size:14px; color:var(--ink-soft)">Temperatura, umidade e limpeza controladas para reduzir risco de infecção e manter conforto/segurança do paciente.</p></div>
+          <div><h4>Ar / gases</h4><p style="font-size:14px; color:var(--ink-soft)">Filtragem, renovação de ar e pressão positiva; rede de oxigênio, ar comprimido e vácuo.</p></div>
+          <div><h4>Elétrica</h4><p style="font-size:14px; color:var(--ink-soft)">Tomadas, aterramento e gerador — segurança para equipamentos e bisturi elétrico.</p></div>
+          <div><h4>Espaço e superfícies</h4><p style="font-size:14px; color:var(--ink-soft)">Espaço adequado à equipe e equipamentos; superfícies laváveis para permitir desinfecção.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Equipe cirúrgica — quem faz o quê</h3>
+        <div class="acc-group" id="team-acc"></div>
+      </div>
+    </section>
+
+    <!-- 2. CHECKLIST OMS -->
+    <section class="section" id="sec-2">
+      <div class="kicker">Módulo 03</div>
+      <h2>Checklist de Segurança da OMS</h2>
+      <p class="lede"><i>"Cirurgia Segura Salva Vidas."</i> Três pausas obrigatórias, cada uma com um momento e uma função específicos. Marque os itens abaixo como se estivesse conferindo à beira do leito.</p>
+
+      <div class="progress-wrap"><div class="progress-bar" id="checklist-progress"></div></div>
+      <div id="checklist-container"></div>
+
+      <div class="practice">
+        <div class="lbl">Macete para prova</div>
+        <b>Sign In</b> = antes da indução anestésica (confirma paciente + risco + equipamento) → <b>Time Out</b> = antes da incisão (toda a equipe confirma em voz alta) → <b>Sign Out</b> = antes de sair da sala (contagens + registros + plano pós-operatório).
+      </div>
+    </section>
+
+    <!-- 3. ANESTESIA -->
+    <section class="section" id="sec-3">
+      <div class="kicker">Módulo 04</div>
+      <h2>Anestesia: Tipos, Estágios e Fármacos</h2>
+      <p class="lede">A anestesia não é um evento único — é um processo com fases previsíveis, cada uma com riscos próprios que a enfermagem precisa antecipar.</p>
+
+      <div class="card">
+        <h3>Geral × Regional — a diferença central</h3>
+        <p style="color:var(--ink-soft); font-size:14.5px;">Na anestesia <b>regional</b>, o paciente pode permanecer consciente — isso é o que a diferencia da anestesia <b>geral</b>, onde há perda completa de consciência.</p>
+        <div class="grid2" style="margin-top:10px;">
+          <div class="card" style="margin:0; background:var(--teal-mist);">
+            <h4>Raquianestesia</h4>
+            <p style="font-size:14px;">Injeção no <b>espaço subaracnóideo</b>, onde está o líquido cefalorraquidiano (LCR). Bloqueia diretamente as raízes nervosas nesse espaço.</p>
+          </div>
+          <div class="card" style="margin:0; background:var(--steel-mist);">
+            <h4>Peridural</h4>
+            <p style="font-size:14px;">Fica <b>antes da dura-máter</b> — atua no espaço epidural, com bloqueio das raízes nervosas sem atingir diretamente o LCR.</p>
+          </div>
+        </div>
+        <div class="danger">
+          <div class="lbl">Fisiopatologia que cai em prova</div>
+          Após a raquianestesia, o bloqueio simpático causa <b>vasodilatação → menor retorno venoso → menor débito cardíaco → hipotensão</b>, às vezes severa. Cuidado imediato de enfermagem: monitorizar PA e FC continuamente, manter/auxiliar oxigenação, comunicar a hipotensão de imediato e auxiliar na administração de volume e/ou vasopressor conforme prescrição.
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Estágios de Guedel (anestesia geral)</h3>
+        <div id="guedel-acc"></div>
+      </div>
+
+      <div class="card">
+        <h3>Fármacos citados nas anotações</h3>
+        <table>
+          <tr><th>Fármaco</th><th>Uso</th></tr>
+          <tr><td><b>Propofol</b></td><td>Indução e manutenção em determinadas técnicas.</td></tr>
+          <tr><td><b>Etomidato</b></td><td>Indução, especialmente quando se busca maior estabilidade cardiovascular.</td></tr>
+          <tr><td><b>Cetamina</b></td><td>Possui propriedades anestésicas e analgésicas.</td></tr>
+          <tr><td><b>Midazolam</b></td><td>Sedativo/amnésico, usado como adjuvante — não como agente principal.</td></tr>
+          <tr><td><b>Fentanil (opioide)</b></td><td>Analgesia, geralmente como componente da anestesia balanceada.</td></tr>
+          <tr><td><b>Óxido nitroso</b></td><td>Adjuvante inalatório — não é usado sozinho como agente geral.</td></tr>
+          <tr><td><b>Efedrina</b></td><td>Muito usada para tratar hipotensão relacionada à anestesia.</td></tr>
+          <tr><td><b>Naloxona</b></td><td>Reversão da depressão respiratória por opioide.</td></tr>
+        </table>
+        <div class="practice"><div class="lbl">Ideia central</div>Não existe um único "antídoto da anestesia" — cada fármaco tem características e, quando necessário, uma reversão própria.</div>
+      </div>
+
+      <div class="card">
+        <h3>Posicionamento cirúrgico</h3>
+        <table>
+          <tr><th>Posição</th><th>Descrição / uso</th></tr>
+          <tr><td><b>Dorsal (supina)</b></td><td>Paciente de costas — cirurgias gerais.</td></tr>
+          <tr><td><b>Ventral (prona)</b></td><td>Barriga para baixo.</td></tr>
+          <tr><td><b>Lateral</b></td><td>De lado — tórax e rim.</td></tr>
+          <tr><td><b>Litotomia</b></td><td>Pernas elevadas — cirurgia ginecológica/urológica.</td></tr>
+          <tr><td><b>Trendelemburg</b></td><td>Cabeça baixa.</td></tr>
+          <tr><td><b>Trendelemburg reverso</b></td><td>Cabeça alta — abdome superior.</td></tr>
+        </table>
+        <div class="clinical"><div class="lbl">Cuidado de enfermagem no posicionamento</div>Colocar coxins nas áreas de pressão (principalmente na cabeça da fíbula), evitar compressão direta sobre o nervo fibular comum, manter alinhamento corporal, posicionar corretamente as pernas nas perneiras e reavaliar o posicionamento em cirurgias prolongadas.</div>
+      </div>
+    </section>
+
+    <!-- 4. EMERGÊNCIAS ANESTÉSICAS -->
+    <section class="section" id="sec-4">
+      <div class="kicker">Módulo 05</div>
+      <h2>Emergências Anestésicas</h2>
+      <p class="lede">Duas situações que exigem reconhecimento rápido pela enfermagem: obstrução de via aérea reflexa e uma crise metabólica potencialmente fatal.</p>
+
+      <div class="card">
+        <h3>Laringoespasmo</h3>
+        <p style="font-size:14.5px; color:var(--ink-soft);">Espasmo reflexo das cordas vocais, tipicamente no <b>Estágio II de Guedel</b> (excitação) ou logo após a extubação — reflexos aumentados fazem um estímulo na via aérea provocar <b>fechamento das pregas vocais</b> e obstrução.</p>
+        <p style="font-size:14px; color:var(--ink-soft);"><b>Sinais:</b> estridor, tiragem intercostal, dessaturação.</p>
+        <div class="danger"><div class="lbl">Conduta de enfermagem</div>Oxigênio a 100%, auxiliar com CPAP se disponível, avisar o anestesiologista imediatamente. Durante o Estágio II de Guedel, a orientação preventiva é manter <b>silêncio absoluto na sala e evitar estímulos sonoros/táteis</b> desnecessários.</div>
+      </div>
+
+      <div class="card">
+        <h3>Broncoespasmo</h3>
+        <p style="font-size:14.5px; color:var(--ink-soft);">Sibilância difusa com aumento da pressão de pico ventilatório — mais comum em pacientes asmáticos.</p>
+        <div class="danger"><div class="lbl">Conduta</div>Aprofundar o plano anestésico, administrar broncodilatador inalatório e corticoide IV conforme prescrição.</div>
+      </div>
+
+      <div class="card">
+        <h3>Hipotensão grave e Anafilaxia</h3>
+        <div class="grid2">
+          <div>
+            <h4>Hipotensão grave</h4>
+            <p style="font-size:14px; color:var(--ink-soft);">Queda de PA &gt;30% do valor basal. Causas: hipovolemia, bloqueio simpático (raquianestesia), anafilaxia.</p>
+            <p style="font-size:14px;"><b>Conduta:</b> expansão volêmica, vasopressores conforme prescrição, identificar e tratar a causa.</p>
+          </div>
+          <div>
+            <h4>Anafilaxia</h4>
+            <p style="font-size:14px; color:var(--ink-soft);">Reação grave a látex, antibióticos ou contraste.</p>
+            <p style="font-size:14px;"><b>Conduta:</b> adrenalina 0,3 mg IM, expansão volêmica e suporte ventilatório imediato.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Hipertermia Maligna</h3>
+        <p style="font-size:14.5px; color:var(--ink-soft);">Reação rara e potencialmente fatal a determinados anestésicos (ex: agentes inalatórios como o Sevoflurano), caracterizada por hipermetabolismo muscular intenso.</p>
+        <div class="grid2">
+          <div>
+            <h4>Cadeia fisiopatológica</h4>
+            <p style="font-size:14px;">Alteração no canal de liberação de cálcio → <b>excesso de Ca²⁺ no citoplasma muscular</b> → contração muscular sustentada e consumo intenso de energia → produção rápida de CO₂ e calor → rigidez muscular + hipertermia + hipercalemia + risco de rabdomiólise (lesão muscular → mioglobina → risco de lesão renal).</p>
+          </div>
+          <div>
+            <h4>Sinal de alerta — o que vem primeiro</h4>
+            <p style="font-size:14px;">A <b>rigidez muscular generalizada</b> é considerada o sinal precoce e <b>patognomônico</b> da HM segundo suas aulas. O pico súbito de EtCO₂ na capnografia acompanha esse quadro, junto com taquicardia, arritmias, hipertermia (>38,8°C em ascensão), pele hiperemiada com sudorese profusa e acidose metabólica/respiratória.</p>
+          </div>
+        </div>
+        <div class="danger">
+          <div class="lbl">Ações imediatas</div>
+          <b>Cessar o agente desencadeador (halogenados + succinilcolina) → trocar circuito de anestesia e O₂ a 100% → iniciar resfriamento ativo (compressas de gelo em axilas/virilha/pescoço + SF 0,9% gelado IV) → preparar e administrar Dantroleno</b> (o único antídoto específico — dose inicial 2,5 mg/kg IV em bolus rápido, podendo repetir até 10 mg/kg; reconstituído com água estéril, exige preparo rápido da enfermagem). Medidas de suporte na sequência: monitorização contínua e tratamento das complicações (hipercalemia, acidose, arritmias).
+        </div>
+        <div class="practice"><div class="lbl">Mnemônico do material</div>"RESFRIAR + DANTROLENO" — pare o agente, resfrie o paciente, administre o único antídoto específico.</div>
+      </div>
+
+      <div class="clinical">
+        <div class="lbl">Caso clínico para revisar</div>
+        Cirurgia ortopédica sob anestesia geral inalatória (Sevoflurano). O enfermeiro circulante observa no capnógrafo aumento abrupto do EtCO₂, taquicardia, rigidez muscular generalizada e temperatura subindo para 39,2°C.<br><br>
+        <b>Raciocínio:</b> quadro compatível com <b>hipertermia maligna</b>. Prioridades de enfermagem: (1) comunicar imediatamente e ajudar a suspender o agente inalatório; (2) auxiliar no resfriamento ativo; (3) preparar/auxiliar na reconstituição e administração do Dantroleno, além de manter monitorização contínua (PA, FC, ECG, SpO₂, capnografia e temperatura).
+      </div>
+    </section>
+
+    <!-- 5. SRPA / ALDRETE -->
+    <section class="section" id="sec-5">
+      <div class="kicker">Módulo 06</div>
+      <h2>SRPA e Índice de Aldrete-Kroulik</h2>
+      <p class="lede">Na Sala de Recuperação Pós-Anestésica, a pergunta constante é: <i>o paciente está recuperando de forma segura?</i> O Índice de Aldrete-Kroulik transforma essa pergunta em pontuação objetiva.</p>
+
+      <div class="practice">
+        <div class="lbl">Qual versão este material segue</div>
+        Existem duas versões em uso: a <b>original</b> (1970), com o critério de Circulação medido por variação percentual da PA em relação ao nível pré-anestésico, e a <b>modificada</b> (mais usada atualmente), que costuma substituir esse critério por SpO₂ e frequentemente acrescenta dor e náusea/vômito à avaliação. A calculadora abaixo segue a versão <b>original</b> (a mais citada nas suas anotações) — confirme com sua professora/protocolo qual versão é cobrada na sua instituição, pois isso muda os critérios pontuados.
+      </div>
+
+      <div class="card">
+        <h3>Calculadora interativa — monte a pontuação de um paciente</h3>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin-top:-4px;">Cada critério vale 0, 1 ou 2 pontos. Máximo: 10 pontos.</p>
+        <div id="aldrete-rows"></div>
+        <div class="aldrete-total">
+          <div>
+            <div style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; opacity:.8;">Pontuação total</div>
+            <div class="score" id="aldrete-score">0</div>
+          </div>
+          <div class="verdict" id="aldrete-verdict">Selecione uma opção em cada linha.</div>
+        </div>
+        <div class="practice" style="margin-top:14px;"><div class="lbl">Referência de alta — ver box de destaque abaixo</div>Suas próprias aulas trazem números diferentes para esse corte — veja a explicação completa no card "Critérios de alta", mais abaixo.</div>
+      </div>
+
+      <div class="card">
+        <h3>O raciocínio da SRPA, em ordem</h3>
+        <ol style="padding-left:20px; font-size:14.5px;">
+          <li><b>Via aérea e respiração</b> — está respirando adequadamente? SpO₂ está adequada? (meta geralmente >90–92% em ar ambiente, mas siga o protocolo/professor da disciplina)</li>
+          <li><b>Circulação</b> — o coração e a circulação estão estáveis? (PA, FC e demais parâmetros)</li>
+          <li><b>Consciência</b> — o paciente está despertando e respondendo adequadamente?</li>
+          <li><b>Dor e náusea</b> — controlar NVPO e dor sem esquecer que opioide pode causar sedação e depressão respiratória.</li>
+          <li><b>Temperatura</b> — manter estado térmico adequado.</li>
+        </ol>
+        <div class="danger"><div class="lbl">Pegadinha comum de prova</div>Na SRPA, <b>consciência reduzida isoladamente</b> pode ser só efeito residual da anestesia — mas quando associada a <b>FR baixa ou SpO₂ baixa</b>, torna-se sinal de maior preocupação.</div>
+      </div>
+
+      <div class="clinical" style="border-left-color:var(--teal); background:var(--teal-mist);">
+        <div class="lbl" style="color:var(--teal-deep);">★ Critério de alta da SRPA — atenção, há divergência entre suas próprias aulas</div>
+        Duas das suas aulas (Fundamentos de Anestesiologia; Pós-Operatório) usam <b>≥8 pontos</b> como pontuação mínima para transferência segura. A aula de Cuidados na SRPA cita <b>≥9 pontos</b> como referência "geral, conforme protocolo institucional". Isso <b>não é erro</b> — é uma variação real entre protocolos/professores, e é ótima pergunta pra levar à sua professora amanhã: qual valor ela cobra na prova e qual o protocolo do serviço onde você estagia. Em qualquer um dos dois casos, a alta também exige <b>estabilidade clínica geral</b> (dor controlada, ausência de sangramento ativo, temperatura adequada) — a pontuação nunca substitui o julgamento clínico.
+      </div>
+
+      <div class="clinical">
+        <div class="lbl">Pergunta pronta pra levar à professora</div>
+        "Professora, minhas anotações trazem ≥8 pontos em duas aulas e ≥9 pontos em outra para a alta da SRPA — qual valor devo usar como referência na prova, e qual costuma ser adotado no protocolo daqui?"
+      </div>
+
+      <div class="card">
+        <h3>Casos para praticar (aplique o índice)</h3>
+        <div class="grid3">
+          <div class="case-block"><div class="lbl">Paciente A</div>4 membros móveis, respiração profunda, PA com variação ≤20%, acordado, SpO₂ 94% em ar ambiente.<br><b>→ 10 pontos</b> — alta autorizada.</div>
+          <div class="case-block"><div class="lbl">Paciente B</div>Move 2 membros, respiração superficial, PA com variação de 30%, desperta ao estímulo, SpO₂ 90% com O₂.<br><b>→ 5 pontos</b> — permanece na SRPA.</div>
+          <div class="case-block"><div class="lbl">Paciente C</div>Nenhuma atividade motora, respiração profunda, PA com variação ≤20%, sem resposta, SpO₂ 93% em ar ambiente.<br><b>→ 4 pontos</b> — permanece na SRPA com avaliação urgente (a ausência de resposta neurológica associada à falta de atividade motora é um sinal de alerta, mesmo com respiração e SpO₂ preservadas).</div>
+        </div>
+        <p class="ref-note">Casos extraídos da atividade prática da sua aula de Pós-Operatório (Brunner & Suddarth).</p>
+      </div>
+    </section>
+
+    <!-- 6. PÓS-OPERATÓRIO -->
+    <section class="section" id="sec-6">
+      <div class="kicker">Módulo 07</div>
+      <h2>Pós-Operatório e Complicações</h2>
+      <p class="lede">POI × POM primeiro — depois, as complicações graves que a enfermagem precisa reconhecer antes que evoluam.</p>
+
+      <div class="card">
+        <div class="grid2">
+          <div><h4>Pós-operatório imediato (POI)</h4><p style="font-size:14px; color:var(--ink-soft);">Primeiras 24 horas após a cirurgia.</p></div>
+          <div><h4>Pós-operatório mediato (POM)</h4><p style="font-size:14px; color:var(--ink-soft);">Após 24 horas.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Complicações graves — reconhecer o padrão</h3>
+        <div id="complic-acc"></div>
+      </div>
+
+      <div class="clinical">
+        <div class="lbl">Estudo de caso integrado — Evisceração</div>
+        Paciente masculino, 58 anos, 2º dia pós-operatório de laparotomia exploradora. Durante tosse intensa, refere sensação de que "algo se rompeu" no abdômen. Ao exame: curativo com secreção serossanguinolenta abundante, alça intestinal visível na borda inferior da ferida, paciente agitado, PA 90/60 mmHg, FC 118 bpm.
+
+        <h4 style="margin-top:14px;">1. Diagnóstico de enfermagem prioritário</h4>
+        <p style="font-size:14px;">Risco de choque hipovolêmico associado à hemorragia/evisceração, com necessidade imediata de proteção da víscera e estabilização hemodinâmica.</p>
+
+        <h4>2. Ações sequenciais urgentes</h4>
+        <p style="font-size:14px;">Não recolocar a víscera; proteger com compressa estéril umedecida em SF 0,9%; manter jejum; acionar a equipe cirúrgica imediatamente; monitorizar continuamente PA, FC, FR, SpO₂ e nível de consciência; garantir acesso venoso e repor volume conforme prescrição/protocolo.</p>
+
+        <h4>3. Comunicação via SBAR</h4>
+        <div class="acc-item" id="sbar-item">
+          <button class="acc-head" onclick="toggleAcc('sbar-item')"><span>Ver a comunicação SBAR completa</span><span class="arrow">▾</span></button>
+          <div class="acc-body"><div class="acc-body-inner" style="font-size:14px;">
+            <p><b>S — Situação:</b> "Doutor, estou comunicando uma evisceração no 2º dia pós-operatório de laparotomia exploradora. Durante tosse intensa, houve abertura da ferida com exteriorização de alça intestinal."</p>
+            <p><b>B — Background:</b> Paciente masculino, 58 anos, 2º dia de pós-operatório de laparotomia exploradora. O episódio ocorreu após tosse intensa.</p>
+            <p><b>A — Avaliação:</b> Apresenta secreção serossanguinolenta abundante, alça intestinal visível na borda inferior da ferida, está agitado, com PA 90/60 mmHg e FC 118 bpm, sugerindo instabilidade hemodinâmica.</p>
+            <p><b>R — Recomendação:</b> "Solicito avaliação cirúrgica imediata e conduta para evisceração, com possibilidade de reabordagem cirúrgica. O paciente está sendo monitorizado, a víscera foi protegida com cobertura estéril umedecida com SF 0,9%, e estamos mantendo acesso venoso e jejum."</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROCESSO DE ENFERMAGEM -->
+    <section class="section" id="sec-7">
+      <div class="kicker">Módulo 08</div>
+      <h2>Processo de Enfermagem: NANDA-NOC-NIC</h2>
+      <p class="lede">Como transformar dados clínicos brutos em diagnóstico, meta e intervenção mensurável — aplicado a um caso de pós-operatório de colectomia.</p>
+
+      <div class="card">
+        <h3>A lógica do processo, em 5 passos</h3>
+        <div class="grid3" style="margin-bottom:8px;">
+          <div class="tag steel">1. Analisar</div>
+          <div class="tag steel">2. Diagnosticar (NANDA)</div>
+          <div class="tag steel">3. Planejar (NOC)</div>
+        </div>
+        <div class="grid3">
+          <div class="tag steel">4. Intervir (NIC)</div>
+          <div class="tag steel">5. Reavaliar</div>
+          <div></div>
+        </div>
+        <div class="practice" style="margin-top:14px;"><div class="lbl">Regra de ouro do diagnóstico de risco</div>Em um diagnóstico <b>de risco</b>, não se escreve "evidenciado por" — o problema ainda não aconteceu. Trabalha-se com <b>fatores de risco e prevenção</b>, não com características definidoras já manifestas.</div>
+      </div>
+
+      <div class="clinical">
+        <div class="lbl">Caso aplicado — pós-operatório de colectomia</div>
+        <p style="font-size:14px;">Achados: SpO₂ 92% em ar ambiente, FR 24 irpm, dor 7/10, respiração superficial, RHA diminuídos/ausentes, sem eliminação de flatos, abdome distendido.</p>
+        <h4 style="margin-top:10px;">Raciocínio clínico (cluster de dados)</h4>
+        <p style="font-size:14px;">"A colectomia manipulou o intestino. A manipulação, a anestesia e os opioides reduzem temporariamente a motilidade — por isso, no 1º PO, é esperado encontrar distensão, RHA reduzidos/ausentes e ausência de flatos. Ao mesmo tempo, a dor leva à respiração superficial e à imobilidade, o que ajuda a explicar a FR elevada e a SpO₂ reduzida."</p>
+        <div class="danger" style="margin-top:10px;"><div class="lbl">Cuidado com essa pegadinha</div>Não se deve fechar um diagnóstico automaticamente só porque o paciente está no 1º PO com abdome distendido, RHA ausentes e sem flatos — isso <b>pode ser íleo pós-operatório esperado</b>, mas também pode evoluir para complicação. O enfermeiro identifica os achados e monitora, sem transformar dado clínico em diagnóstico médico fechado.</div>
+
+        <table style="margin-top:14px;">
+          <tr><th>Etapa</th><th>Conteúdo</th></tr>
+          <tr><td><b>Diagnóstico (NANDA)</b></td><td>Dor aguda relacionada à manipulação cirúrgica/estímulo visceral, evidenciada por relato de dor 7/10 e respiração superficial.</td></tr>
+          <tr><td><b>Resultado (NOC)</b></td><td>Controle da dor — meta: reduzir de 7/10 para 3/10 e favorecer a mobilização.</td></tr>
+          <tr><td><b>Intervenção (NIC 1400)</b></td><td>Manejo da dor: avaliar intensidade/localização/duração/características; posicionar confortavelmente; orientar respiração lenta e profunda (inspirar pelo nariz, expirar prolongado pela boca); estimular relaxamento; estimular deambulação precoce (3x/dia, 10 min, conforme tolerância); reavaliar a dor e registrar a resposta.</td></tr>
+          <tr><td><b>Reavaliação (NOC final)</b></td><td>4/5 — meta parcialmente atingida. Se o NOC não evolui: reavaliar o paciente, verificar eficácia das NIC, identificar a causa, ajustar o plano e reavaliar o NOC novamente.</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. GLOSSÁRIO -->
+    <section class="section" id="sec-8">
+      <div class="kicker">Módulo 09</div>
+      <h2>Glossário Cirúrgico</h2>
+      <p class="lede">Terminologia por sufixo — decore o padrão, não cada palavra isolada. Clique nos cartões para virar.</p>
+
+      <div class="card">
+        <h3>Sufixos-chave</h3>
+        <table>
+          <tr><th>Sufixo</th><th>Significado</th></tr>
+          <tr><td><b>-ectomia</b></td><td>retirada</td></tr>
+          <tr><td><b>-ostomia</b></td><td>criação de uma abertura (estoma)</td></tr>
+          <tr><td><b>-otomia</b></td><td>abertura / incisão</td></tr>
+          <tr><td><b>-plastia</b></td><td>reconstrução / reparo</td></tr>
+          <tr><td><b>-scopia</b></td><td>visualização por câmera / exame</td></tr>
+          <tr><td><b>-centese</b></td><td>punção</td></tr>
+          <tr><td><b>-ite</b></td><td>inflamação (sempre pense nisso)</td></tr>
+          <tr><td><b>-penia</b></td><td>diminuição</td></tr>
+          <tr><td><b>-algia</b></td><td>dor</td></tr>
+          <tr><td><b>-oma</b></td><td>tumor / massa</td></tr>
+          <tr><td><b>-rafia</b></td><td>sutura / costura de um tecido ou órgão</td></tr>
+          <tr><td><b>-pexia</b></td><td>fixação cirúrgica de um órgão</td></tr>
+          <tr><td><b>-clase</b></td><td>quebra/fratura cirúrgica proposital</td></tr>
+          <tr><td><b>-desis</b></td><td>fusão/fixação (ex: artrodese)</td></tr>
+          <tr><td><b>-tripsia</b></td><td>trituração (ex: litotripsia)</td></tr>
+          <tr><td><b>-grafia</b></td><td>registro/imagem de um exame</td></tr>
+          <tr><td><b>-megalia</b></td><td>aumento de tamanho de um órgão</td></tr>
+          <tr><td><b>-cele</b></td><td>hérnia / protrusão</td></tr>
+          <tr><td><b>a- / an-</b></td><td>ausência, sem (ex: anestesia = sem sensação)</td></tr>
+          <tr><td><b>hiper- / hipo-</b></td><td>acima do normal / abaixo do normal</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Glossário completo — busque por termo</h3>
+        <p style="font-size:13.5px; color:var(--ink-soft); margin-top:-4px;">Todos os termos das suas anotações, organizados por sistema/órgão. Use a busca pra achar na hora.</p>
+        <input id="gloss-search" type="text" placeholder="Buscar termo (ex: 'vesícula', 'útero', 'pulmão')..." style="width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:10px; font-size:14.5px; margin:12px 0 16px; font-family:inherit; box-sizing:border-box;">
+        <div id="gloss-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Flashcards de prática rápida</h3>
+        <div class="flip-grid" id="flip-container"></div>
+      </div>
+    </section>
+
+    <!-- 9. QUIZ (removido a pedido — mantido oculto, sem link no menu) -->
+
+    <!-- 11. EXAMES PRÉ-OPERATÓRIOS -->
+    <section class="section" id="sec-11">
+      <div class="kicker">Módulo 11</div>
+      <h2>Leitura de Exames Pré-Operatórios</h2>
+      <p class="lede">O objetivo aqui não é diagnosticar — é <b>reconhecer</b> um valor alterado, entender <b>por que ele importa</b> para a cirurgia e saber <b>o que fazer</b> com essa informação (comunicar, registrar, questionar). Isso é o que você vai usar todo dia na clínica.</p>
+
+      <div class="practice">
+        <div class="lbl">O papel da enfermagem diante de um exame</div>
+        O enfermeiro não fecha diagnóstico a partir do exame, mas <b>identifica valores fora da normalidade, relaciona ao risco cirúrgico/anestésico e comunica a equipe</b> antes do paciente seguir para a sala. Ler um exame pré-operatório é, na prática, responder: "esse valor muda a segurança dessa cirurgia hoje?"
+      </div>
+
+      <div class="clinical">
+        <div class="lbl">Dois pontos que fazem diferença na prática (e não em toda apostila)</div>
+        <p style="font-size:14px; margin:0 0 10px;"><b>Validade dos exames:</b> exames pré-operatórios costumam ter prazo de validade (geralmente entre 30 e 90 dias, variando por instituição e tipo de exame). Um exame "normal" feito há muito tempo pode não refletir o estado atual do paciente — sempre confira a data antes de considerar o exame válido para aquela cirurgia.</p>
+        <p style="font-size:14px; margin:0;"><b>Nem todo exame é de rotina para todo mundo:</b> hemograma, glicemia e ECG (para a faixa etária adequada) tendem a ser mais universais, mas exames como coagulograma completo, função hepática ou exames cardiológicos mais específicos costumam ser <b>direcionados por indicação</b> — ex: paciente em uso de anticoagulante, hepatopata, cardiopata, idoso, ou conforme o porte da cirurgia. Não assuma que "todo paciente faz todo exame"; o pedido é individualizado pela equipe médica.</p>
+      </div>
+
+      <div class="card">
+        <h3>Mapa geral — quais exames pedir e por quê</h3>
+        <table>
+          <tr><th>Exame</th><th>O que avalia</th><th>Por que importa na cirurgia</th></tr>
+          <tr><td>Hemograma</td><td>Hemácias, hemoglobina, hematócrito, leucócitos, plaquetas</td><td>Anemia (risco de má tolerância a perda sanguínea), infecção, capacidade de coagulação</td></tr>
+          <tr><td>Coagulograma</td><td>TAP/INR, TTPA, plaquetas</td><td>Risco de sangramento intra e pós-operatório</td></tr>
+          <tr><td>Glicemia</td><td>Glicose sérica</td><td>Diabetes descompensado = maior risco de infecção e pior cicatrização; hipoglicemia é risco imediato</td></tr>
+          <tr><td>Eletrólitos (Na, K, Ca, Mg)</td><td>Equilíbrio hidroeletrolítico</td><td>Alterações (principalmente de potássio) trazem risco de arritmia durante a anestesia</td></tr>
+          <tr><td>Função renal (ureia, creatinina)</td><td>Capacidade de filtração renal</td><td>Rim comprometido altera metabolização de anestésicos/medicações e reposição volêmica</td></tr>
+          <tr><td>ECG</td><td>Atividade elétrica do coração</td><td>Obrigatório geralmente acima de 40 anos — avalia risco cardíaco antes da anestesia</td></tr>
+          <tr><td>Radiografia de tórax</td><td>Estrutura pulmonar/cardíaca</td><td>Avalia risco respiratório, é referência basal para comparação pós-operatória</td></tr>
+          <tr><td>Tipagem sanguínea + Rh</td><td>Grupo sanguíneo do paciente</td><td>Necessário caso haja necessidade de transfusão durante/depois da cirurgia</td></tr>
+          <tr><td>Urina tipo I (EAS)</td><td>Sinais de infecção urinária</td><td>Infecção não tratada pode aumentar risco de complicação, principalmente em cirurgias urológicas</td></tr>
+          <tr><td>Teste de gravidez (β-hCG)</td><td>Confirma ou exclui gestação</td><td>Anestésicos e exames de imagem podem ter risco para o feto — investigado em mulheres em idade fértil</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Exame por exame — valores e leitura clínica</h3>
+        <div id="exames-acc"></div>
+      </div>
+
+      <div class="clinical">
+        <div class="lbl">Aplicando num caso real (revisão do módulo de anestesia)</div>
+        Paciente com <b>K+ = 3,1 mEq/L</b> (hipocalemia) no pré-operatório imediato. Esse achado é crítico porque a hipocalemia aumenta o risco de arritmias durante a anestesia. Conduta do enfermeiro: <b>não liberar o paciente automaticamente</b> — comunicar o achado à equipe (anestesista/cirurgião) e registrar, aguardando avaliação sobre correção antes da cirurgia, conforme protocolo da instituição.
+      </div>
+
+      <div class="card">
+        <h3>Fluxo prático — do exame até a sala</h3>
+        <ol style="padding-left:20px; font-size:14.5px;">
+          <li><b>Conferir se todos os exames solicitados estão no prontuário</b> — se faltar algum obrigatório (ex: ECG para >40 anos), o paciente não deveria seguir para a sala sem essa pendência resolvida.</li>
+          <li><b>Ler os valores comparando com a referência</b> — não é preciso decorar todo intervalo, mas reconhecer quando um valor está fora do range é essencial.</li>
+          <li><b>Perguntar: esse valor muda o risco cirúrgico/anestésico?</b> Se sim, isso vira uma informação prioritária para o Sign In.</li>
+          <li><b>Comunicar e registrar</b> — o enfermeiro nunca segura essa informação: comunica ao anestesiologista/cirurgião e documenta.</li>
+          <li><b>Reavaliar após qualquer correção</b> (ex: reposição de potássio) antes de liberar definitivamente o paciente.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 10. POP - GUIA RAPIDO -->
+    <section class="section" id="sec-10">
+      <div class="kicker">Guia de Plantão</div>
+      <h2>POP — Consulta Rápida</h2>
+      <p class="lede">Feito pra abrir no celular durante a prática. Sem parágrafo — só o que você precisa checar ou lembrar em segundos. Use a busca abaixo pra filtrar.</p>
+
+      <input id="pop-search" type="text" placeholder="Buscar: ex. 'sangramento', 'placa', 'checklist'..." style="width:100%; padding:12px 16px; border:1px solid var(--line); border-radius:10px; font-size:15px; margin-bottom:20px; font-family:inherit;">
+
+      <div id="pop-container"></div>
+    </section>
+
+    <footer class="note">Apostila gerada a partir das suas anotações de Enfermagem Cirúrgica (OneNote). Conteúdo organizado para revisão — sempre confira valores numéricos e protocolos com o material oficial da disciplina e do seu professor, já que critérios (como frequências de reavaliação e escores de alta) podem variar por instituição.</footer>
+  </main>
+</div>
+<footer style="display:none">Apostila interativa — versão estática compatível com GitHub Pages.</footer>
+
+<script>
+/* ============ NAV ============ */
+const sections = [
+  {id:'sec-0', label:'Evolução & Classificações'},
+  {id:'sec-1', label:'Centro Cirúrgico & Equipe'},
+  {id:'sec-2', label:'Checklist da OMS'},
+  {id:'sec-3', label:'Anestesia'},
+  {id:'sec-4', label:'Emergências Anestésicas'},
+  {id:'sec-5', label:'SRPA & Aldrete-Kroulik'},
+  {id:'sec-6', label:'Pós-Operatório'},
+  {id:'sec-7', label:'NANDA-NOC-NIC'},
+  {id:'sec-8', label:'Glossário Cirúrgico'},
+  {id:'sec-11', label:'Exames Pré-Operatórios'},
+  {id:'sec-10', label:'POP — Guia Rápido'},
+];
+const navlist = document.getElementById('navlist');
+sections.forEach((s,i)=>{
+  const btn = document.createElement('button');
+  btn.innerHTML = `<span class="n">${String(i+1).padStart(2,'0')}</span><span>${s.label}</span>`;
+  btn.onclick = ()=>showSection(s.id, btn);
+  navlist.appendChild(btn);
+});
+function showSection(id, btnEl, updateHash=true){
+  const target = document.getElementById(id);
+  if(!target) return;
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.navlist button').forEach(b=>b.classList.remove('active'));
+  if(btnEl) btnEl.classList.add('active');
+  if(updateHash){
+    history.replaceState(null, '', '#' + id);
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+const initialSection = location.hash && document.getElementById(location.hash.slice(1))
+  ? location.hash.slice(1)
+  : 'sec-0';
+const initialIndex = sections.findIndex(s=>s.id===initialSection);
+showSection(initialSection, navlist.children[initialIndex >= 0 ? initialIndex : 0], false);
+
+window.addEventListener('hashchange', ()=>{
+  const id = location.hash.slice(1);
+  const idx = sections.findIndex(s=>s.id===id);
+  if(idx >= 0) showSection(id, navlist.children[idx], false);
+});
+
+/* ============ ACCORDION HELPER ============ */
+function toggleAcc(id){
+  document.getElementById(id).classList.toggle('open');
+}
+function buildAccordion(container, items){
+  items.forEach((it,i)=>{
+    const id = container.id + '-item-' + i;
+    const div = document.createElement('div');
+    div.className = 'acc-item';
+    div.id = id;
+    div.innerHTML = `<button class="acc-head" onclick="toggleAcc('${id}')"><span>${it.title}</span><span class="arrow">▾</span></button>
+      <div class="acc-body"><div class="acc-body-inner">${it.body}</div></div>`;
+    container.appendChild(div);
+  });
+}
+
+/* Team roles */
+buildAccordion(document.getElementById('team-acc'), [
+  {title:'Cirurgião', body:'Realiza o procedimento e lidera a conferência das etapas críticas da cirurgia, garantindo paciente, procedimento e equipe corretos.'},
+  {title:'Anestesiologista', body:'Avalia a via aérea e o risco de aspiração, mantém o paciente estável, monitoriza continuamente, identifica alterações precocemente e atua nas emergências anestésicas.'},
+  {title:'Instrumentador cirúrgico', body:'Está no campo estéril, organiza e controla os materiais utilizados, fornece materiais ao cirurgião e mantém o campo estéril.'},
+  {title:'Enfermeiro circulante', body:'Realiza a conferência fora do campo estéril, controla a circulação de pessoas na sala, garante materiais e equipamentos, auxilia no posicionamento do paciente, realiza registros e mantém a segurança e a assepsia da sala.'},
+  {title:'Enfermeiro perioperatório', body:'Organiza pessoas, materiais e processos para que o Centro Cirúrgico funcione com segurança, do preparo pré-operatório ao encaminhamento do paciente após a cirurgia.'},
+]);
+
+/* Guedel stages */
+buildAccordion(document.getElementById('guedel-acc'), [
+  {title:'Estágio I — Analgesia', body:'Início da anestesia; o paciente ainda sente menos dor, mas mantém certo grau de consciência.'},
+  {title:'Estágio II — Excitação / Delírio', body:'Reflexos aumentados, paciente pode ficar agitado. Fase perigosa: estímulos sonoros ou táteis podem desencadear <b>laringoespasmo</b>. Conduta: evitar estímulos desnecessários.'},
+  {title:'Estágio III — Anestesia Cirúrgica', body:'Paciente pode ser operado com segurança — é o estágio-alvo para a cirurgia acontecer.'},
+  {title:'Estágio IV — Paralisia Bulbar', body:'Não é um estágio desejável — é uma situação de toxicidade/superdosagem anestésica potencialmente fatal, com depressão grave.'},
+]);
+
+/* Post-op complications */
+buildAccordion(document.getElementById('complic-acc'), [
+  {title:'Hemorragia / Choque hipovolêmico', body:'Sinais: queda da PA + taquicardia + palidez + sudorese + oligúria (± sangramento visível). Raciocínio: perda de volume sanguíneo → diminuição do retorno venoso → redução do débito cardíaco → diminuição da perfusão tecidual → choque hipovolêmico. Conduta: acionar equipe imediatamente, monitorizar continuamente, manter acesso venoso, administrar O₂ e fluidos/hemoderivados conforme prescrição, controlar diurese e balanço hídrico.'},
+  {title:'Infecção / Sepse', body:'Sinais de alerta: febre + taquicardia + alteração do estado geral + sinais de infecção → investigar sepse.'},
+  {title:'Evisceração', body:'Ferida abre e órgãos ficam exteriorizados — emergência cirúrgica. Nunca recolocar as vísceras; não usar compressas secas diretamente sobre os órgãos; não oferecer dieta por via oral; proteger com SF 0,9% + compressa estéril + acionar equipe médica imediatamente.'},
+  {title:'Complicações respiratórias (atelectasia / TEP)', body:'Dor abdominal leva à respiração superficial → menor expansão pulmonar → maior risco de atelectasia. Já dispneia súbita + dor torácica + taquicardia + queda de SpO₂ deve levantar suspeita de <b>TEP (tromboembolismo pulmonar)</b> — priorizar avaliação de via aérea/respiração, posicionamento adequado, oferta de O₂ conforme protocolo, monitorização de SpO₂ e comunicação imediata.'},
+  {title:'Retenção urinária (bexigoma)', body:'Anestesia/opioide pode causar retenção urinária → bexiga cheia (bexigoma). Conduta: favorecer a micção, medir volume residual quando possível, cateterismo se indicado.'},
+]);
+
+/* ============ CHECKLIST OMS ============ */
+const checklistData = [
+  {phase:'Sign In — Antes da indução anestésica', items:[
+    'Identificação correta do paciente',
+    'Local correto da cirurgia',
+    'Cirurgia correta',
+    'Consentimento informado assinado',
+    'Alergias identificadas',
+    'Avaliação da via aérea e risco de aspiração',
+    'Funcionamento dos equipamentos anestésicos e monitorização',
+  ]},
+  {phase:'Time Out — Antes da incisão', items:[
+    'Apresentação dos profissionais da sala',
+    'Nome do paciente e procedimento confirmados em voz alta',
+    'Cirurgia e local correto do procedimento',
+    'Administração do antibiótico profilático quando indicado',
+    'Possíveis riscos previstos pela equipe',
+    'Disponibilidade dos exames necessários',
+  ]},
+  {phase:'Sign Out — Antes de sair da sala', items:[
+    'Procedimento realizado registrado',
+    'Contagem correta de instrumentos, compressas e agulhas',
+    'Identificação de peças para exame anatomopatológico',
+    'Registro de problemas ocorridos durante a cirurgia',
+    'Plano de cuidados pós-operatórios definido',
+  ]},
+];
+const checklistContainer = document.getElementById('checklist-container');
+let totalItems = 0, checkedItems = 0;
+checklistData.forEach((group, gi)=>{
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<h3>${group.phase}</h3>`;
+  group.items.forEach((item, ii)=>{
+    totalItems++;
+    const row = document.createElement('div');
+    row.className = 'check-row';
+    const cid = `chk-${gi}-${ii}`;
+    row.innerHTML = `<input type="checkbox" id="${cid}"><label for="${cid}">${item}</label>`;
+    card.appendChild(row);
+    row.querySelector('input').addEventListener('change', (e)=>{
+      if(e.target.checked){checkedItems++; row.classList.add('done');}
+      else {checkedItems--; row.classList.remove('done');}
+      document.getElementById('checklist-progress').style.width = (checkedItems/totalItems*100)+'%';
+    });
+  });
+  checklistContainer.appendChild(card);
+});
+
+/* ============ ALDRETE CALCULATOR ============ */
+const aldreteCriteria = [
+  {name:'Atividade', opts:['Nenhuma (0)','Move 2 membros (1)','Move 4 membros (2)']},
+  {name:'Respiração', opts:['Apneia (0)','Dispneia/limitada (1)','Respira/tosse bem (2)']},
+  {name:'Circulação', opts:['PA ±50% do pré-op (0)','PA ±20-49% (1)','PA ±20% do pré-op (2)']},
+  {name:'Consciência', opts:['Não responde (0)','Desperta ao chamado (1)','Totalmente acordado (2)']},
+  {name:'Saturação O₂', opts:['<90% com O₂ (0)','>90% com O₂ (1)','>92% em ar ambiente (2)']},
+];
+const scores = new Array(aldreteCriteria.length).fill(null);
+const rowsEl = document.getElementById('aldrete-rows');
+aldreteCriteria.forEach((c, ci)=>{
+  const row = document.createElement('div');
+  row.className = 'aldrete-row';
+  const optsHtml = c.opts.map((o,oi)=>`<button data-c="${ci}" data-v="${oi}">${o}</button>`).join('');
+  row.innerHTML = `<div><b>${c.name}</b></div><div class="opt-group">${optsHtml}</div>`;
+  rowsEl.appendChild(row);
+});
+rowsEl.querySelectorAll('button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const ci = btn.dataset.c, v = parseInt(btn.dataset.v);
+    scores[ci] = v;
+    rowsEl.querySelectorAll(`button[data-c="${ci}"]`).forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');
+    updateAldrete();
+  });
+});
+function updateAldrete(){
+  const filled = scores.filter(s=>s!==null);
+  const total = filled.reduce((a,b)=>a+b,0);
+  document.getElementById('aldrete-score').textContent = total;
+  const verdictEl = document.getElementById('aldrete-verdict');
+  if(filled.length < scores.length){
+    verdictEl.textContent = `Faltam ${scores.length-filled.length} critério(s) para o escore completo.`;
+  } else if(total >= 9){
+    verdictEl.textContent = 'Referência de alta: ≥8 pontos (Fundamentos de Anestesiologia / Pós-Operatório) ou ≥9 pontos (SRPA) — confirme com sua professora qual valor vale na prova.';
+  } else {
+    verdictEl.textContent = 'Paciente permanece em observação na SRPA — reavaliar periodicamente.';
+  }
+}
+
+/* ============ GLOSSÁRIO COMPLETO ============ */
+const glossData = [
+  {sys:'Abdome / Digestório', terms:[
+    ['Laparotomia','Abertura do abdome'],
+    ['Laparoscopia','Visualização do abdome com câmera'],
+    ['Gastrectomia','Retirada do estômago'],
+    ['Gastrostomia','Abertura do estômago para alimentação'],
+    ['Gastrotomia','Abertura do estômago'],
+    ['Enterectomia','Retirada de parte do intestino'],
+    ['Enterotomia','Abertura do intestino'],
+    ['Colectomia','Retirada do cólon'],
+    ['Colostomia','Abertura do cólon na parede abdominal'],
+    ['Apendicectomia','Retirada do apêndice'],
+    ['Colecistectomia','Retirada da vesícula biliar'],
+    ['Hepatectomia','Retirada parcial do fígado'],
+    ['Hepatotomia','Abertura do fígado'],
+    ['Esplenectomia','Retirada do baço'],
+    ['Herniorrafia','Sutura/reparo cirúrgico de uma hérnia'],
+    ['Colonoscopia','Exame para visualizar o cólon'],
+  ]},
+  {sys:'Ginecológico / Urológico', terms:[
+    ['Histerectomia','Retirada do útero'],
+    ['Histeroscopia','Exame da cavidade uterina'],
+    ['Ooforectomia','Retirada do ovário'],
+    ['Salpingectomia','Retirada da tuba uterina'],
+    ['Salpingoplastia','Reconstrução da tuba'],
+    ['Nefrectomia','Retirada do rim'],
+    ['Nefrostomia','Abertura do rim para drenagem'],
+    ['Orquiopexia','Fixação cirúrgica do testículo'],
+  ]},
+  {sys:'Respiratório', terms:[
+    ['Toracotomia','Abertura do tórax'],
+    ['Pneumonectomia','Retirada de um pulmão'],
+    ['Pneumotomia','Abertura do pulmão'],
+    ['Traqueostomia','Criação de um orifício na traqueia'],
+    ['Traqueotomia','Abertura da traqueia (não confundir com traqueostomia)'],
+    ['Laringoscopia','Exame da laringe'],
+    ['Laringectomia','Retirada da laringe'],
+  ]},
+  {sys:'Cardiovascular', terms:[
+    ['Cardiotomia','Abertura do coração'],
+    ['Cardioplastia','Reconstrução do coração'],
+  ]},
+  {sys:'Ortopédico / Musculoesquelético', terms:[
+    ['Artroscopia','Visualização da articulação'],
+    ['Artroplastia','Reconstrução ou substituição da articulação'],
+    ['Osteoplastia','Reconstrução óssea'],
+    ['Osteotomia','Corte do osso'],
+  ]},
+  {sys:'Mama / Estética / Pele', terms:[
+    ['Mastectomia','Retirada da mama'],
+    ['Mamoplastia','Reconstrução ou redução das mamas'],
+    ['Dermolipectomia','Retirada de pele e gordura'],
+    ['Dermoplastia','Reconstrução da pele'],
+  ]},
+  {sys:'Alterações sanguíneas / laboratoriais', terms:[
+    ['Leucopenia','Diminuição dos leucócitos'],
+    ['Linfopenia','Diminuição dos linfócitos'],
+    ['Neutropenia','Diminuição dos neutrófilos'],
+    ['Trombocitopenia','Diminuição das plaquetas'],
+    ['Hipocalemia','Baixa concentração de potássio no sangue'],
+    ['Hipercalemia','Alta concentração de potássio no sangue'],
+    ['Hiperglicemia','Aumento da glicose no sangue'],
+    ['Hipoglicemia','Queda da glicose no sangue'],
+    ['Hemorragia','Perda abundante de sangue'],
+  ]},
+  {sys:'Condições e termos gerais', terms:[
+    ['Estenose','Redução da luz de um órgão ou vaso'],
+    ['Ptose','Queda ou deslocamento de um órgão'],
+    ['Hipertrofia','Aumento do tamanho do órgão'],
+    ['Neoplasia','Alteração no desenvolvimento ou crescimento celular'],
+    ['Iatrogenia','Dano ou complicação causada por ação/omissão da equipe de saúde'],
+    ['Trofia (raiz)','Relacionado ao crescimento ou nutrição dos tecidos'],
+    ['Neologismo cirúrgico','Termo novo formado por combinação de raiz + sufixo/prefixo'],
+  ]},
+];
+function renderGloss(filter=''){
+  const container = document.getElementById('gloss-list');
+  container.innerHTML = '';
+  const f = filter.trim().toLowerCase();
+  glossData.forEach(group=>{
+    const rows = group.terms.filter(([t,d]) => !f || (t+' '+d).toLowerCase().includes(f));
+    if(rows.length===0) return;
+    const wrap = document.createElement('div');
+    wrap.style.marginBottom = '18px';
+    wrap.innerHTML = `<h4 style="color:var(--steel); font-size:14px; margin-bottom:6px;">${group.sys}</h4>`;
+    const tbl = document.createElement('table');
+    tbl.innerHTML = rows.map(([t,d])=>`<tr><td style="width:34%"><b>${t}</b></td><td>${d}</td></tr>`).join('');
+    wrap.appendChild(tbl);
+    container.appendChild(wrap);
+  });
+  if(container.innerHTML==='') container.innerHTML = '<p style="color:var(--ink-soft); font-size:14px;">Nenhum termo encontrado.</p>';
+}
+renderGloss();
+document.getElementById('gloss-search').addEventListener('input', e=>renderGloss(e.target.value));
+
+/* ============ FLASHCARDS ============ */
+const flashData = [
+  ['Colecistectomia','Retirada da vesícula biliar'],
+  ['Apendicectomia','Retirada do apêndice'],
+  ['Histerectomia','Retirada do útero'],
+  ['Nefrectomia','Retirada do rim'],
+  ['Gastrectomia','Retirada do estômago'],
+  ['Mastectomia','Retirada da mama'],
+  ['Traqueostomia','Criação de um orifício na traqueia'],
+  ['Colostomia','Abertura do cólon na parede abdominal'],
+  ['Gastrostomia','Abertura do estômago para alimentação'],
+  ['Laparotomia','Abertura do abdome'],
+  ['Toracotomia','Abertura do tórax'],
+  ['Traqueotomia','Abertura da traqueia (não confundir com traqueostomia)'],
+  ['Artroplastia','Reconstrução ou substituição de articulação'],
+  ['Osteoplastia','Reconstrução óssea'],
+  ['Laparoscopia','Visualização do abdome com câmera'],
+  ['Artroscopia','Visualização da articulação'],
+  ['Leucopenia','Diminuição dos leucócitos'],
+  ['Trombocitopenia','Diminuição das plaquetas'],
+];
+const flipContainer = document.getElementById('flip-container');
+flashData.forEach(([front,back])=>{
+  const card = document.createElement('div');
+  card.className = 'flip-card';
+  card.innerHTML = `<div class="flip-inner">
+      <div class="flip-face flip-front">${front}</div>
+      <div class="flip-face flip-back">${back}</div>
+    </div>`;
+  card.onclick = ()=>card.classList.toggle('flipped');
+  flipContainer.appendChild(card);
+});
+
+/* Exames pré-operatórios */
+buildAccordion(document.getElementById('exames-acc'), [
+  {title:'Hemograma completo', body:`
+    <table>
+      <tr><th>Parâmetro</th><th>Referência (adulto, aprox.)</th><th>Leitura clínica</th></tr>
+      <tr><td>Hemoglobina (Hb)</td><td>H: 13–17 g/dL · M: 12–15 g/dL</td><td>Baixa = anemia → menor reserva para tolerar perda sanguínea na cirurgia</td></tr>
+      <tr><td>Hematócrito (Ht)</td><td>H: 39–50% · M: 35–45%</td><td>Acompanha a Hb — avalia volume de hemácias no sangue</td></tr>
+      <tr><td>Leucócitos</td><td>4.000–11.000/mm³</td><td>Elevados: sinal de infecção/inflamação em curso, importante avaliar antes de operar</td></tr>
+      <tr><td>Plaquetas</td><td>150.000–450.000/mm³</td><td>Baixas (trombocitopenia): maior risco de sangramento</td></tr>
+    </table>
+    <div class="practice" style="margin-top:12px;"><div class="lbl">Para lembrar</div>Hemograma alterado antes de cirurgia eletiva costuma adiar o procedimento até investigação/correção — não é uma regra rígida, mas o raciocínio-base.</div>
+  `},
+  {title:'Coagulograma (TAP/INR, TTPA)', body:`
+    <table>
+      <tr><th>Parâmetro</th><th>Referência (aprox.)</th><th>Leitura clínica</th></tr>
+      <tr><td>TAP (Tempo de Protrombina)</td><td>~11–13,5 s</td><td>Avalia via extrínseca da coagulação</td></tr>
+      <tr><td>INR</td><td>~0,8–1,2 (sem anticoagulante)</td><td>Usado principalmente para monitorar pacientes em uso de varfarina</td></tr>
+      <tr><td>TTPA</td><td>~25–35 s</td><td>Avalia via intrínseca da coagulação</td></tr>
+    </table>
+    <div class="danger" style="margin-top:12px;"><div class="lbl">Atenção</div>Paciente em uso de anticoagulante (varfarina, heparina, DOACs) precisa de avaliação e, geralmente, suspensão programada da medicação antes da cirurgia conforme orientação médica — sempre confirmar com a equipe/protocolo.</div>
+  `},
+  {title:'Glicemia', body:`
+    <table>
+      <tr><th>Situação</th><th>Valor de referência</th><th>Leitura clínica</th></tr>
+      <tr><td>Jejum normal</td><td>70–99 mg/dL</td><td>Adequado para seguir com a cirurgia</td></tr>
+      <tr><td>Pré-diabetes (jejum)</td><td>100–125 mg/dL</td><td>Atenção redobrada, sem impedir necessariamente a cirurgia</td></tr>
+      <tr><td>Diabetes (jejum)</td><td>≥126 mg/dL</td><td>Hiperglicemia aumenta risco de infecção e piora a cicatrização</td></tr>
+      <tr><td>Hipoglicemia</td><td>&lt;70 mg/dL</td><td>Risco imediato — pode ser mascarado pela anestesia; corrigir antes de seguir</td></tr>
+    </table>
+    <div class="clinical" style="margin-top:12px;"><div class="lbl">Ponto do seu caso de estudo</div>Paciente que tomou hipoglicemiante oral e ficou em jejum tem risco de hipoglicemia — e a anestesia pode mascarar os sinais clínicos dessa queda.</div>
+  `},
+  {title:'Eletrólitos (Na, K, Ca, Mg)', body:`
+    <table>
+      <tr><th>Eletrólito</th><th>Referência (aprox.)</th><th>Alteração e risco</th></tr>
+      <tr><td>Potássio (K+)</td><td>3,5–5,0 mEq/L</td><td>Baixo (hipocalemia): risco de arritmia. Alto (hipercalemia): também risco de arritmia grave — ambos precisam de atenção antes da anestesia</td></tr>
+      <tr><td>Sódio (Na+)</td><td>135–145 mEq/L</td><td>Alterações afetam volemia e função neurológica</td></tr>
+      <tr><td>Cálcio (Ca2+)</td><td>8,5–10,5 mg/dL</td><td>Relacionado à contração muscular e coagulação — lembrar da hipertermia maligna, onde há liberação excessiva de cálcio no músculo</td></tr>
+      <tr><td>Magnésio (Mg2+)</td><td>1,5–2,5 mg/dL</td><td>Alterações também têm relação com risco de arritmia</td></tr>
+    </table>
+  `},
+  {title:'Função renal (ureia e creatinina)', body:`
+    <table>
+      <tr><th>Parâmetro</th><th>Referência (aprox.)</th><th>Leitura clínica</th></tr>
+      <tr><td>Ureia</td><td>10–50 mg/dL</td><td>Elevada: pode indicar função renal comprometida ou desidratação</td></tr>
+      <tr><td>Creatinina</td><td>H: 0,7–1,3 mg/dL · M: 0,6–1,1 mg/dL</td><td>Elevada: função renal reduzida — impacta metabolização de medicamentos e reposição de líquidos na cirurgia</td></tr>
+    </table>
+  `},
+  {title:'ECG (Eletrocardiograma)', body:`
+    <p style="font-size:14px;">Obrigatório, de forma geral, para <b>pacientes acima de 40 anos</b> (e para quem tem fator de risco cardiovascular, independente da idade). Avalia ritmo, frequência e sinais de isquemia/arritmia que possam representar risco durante a anestesia e a cirurgia.</p>
+    <div class="practice"><div class="lbl">O que a enfermagem observa</div>Não é papel do enfermeiro interpretar detalhadamente o traçado, mas sim <b>conferir se o exame foi realizado</b>, se está no prontuário, e comunicar qualquer alteração relatada pelo laudo médico antes da cirurgia.</div>
+  `},
+  {title:'Radiografia de tórax', body:`
+    <p style="font-size:14px;">Avalia estrutura pulmonar e cardíaca, servindo também como <b>referência basal</b> para comparação caso surjam complicações respiratórias no pós-operatório (ex: atelectasia, derrame).</p>
+  `},
+  {title:'Tipagem sanguínea (ABO/Rh)', body:`
+    <p style="font-size:14px;">Determina o grupo sanguíneo do paciente para que, caso haja necessidade de transfusão durante ou após a cirurgia, o sangue compatível já esteja disponível/reservado, principalmente em cirurgias com risco de sangramento importante.</p>
+  `},
+  {title:'Urina tipo I (EAS)', body:`
+    <p style="font-size:14px;">Rastreia infecção urinária. Uma infecção não tratada pode aumentar o risco de complicações, principalmente em cirurgias urológicas ou que envolvam manipulação próxima ao trato urinário (ex: uso de sonda vesical).</p>
+  `},
+  {title:'Teste de gravidez (β-hCG)', body:`
+    <p style="font-size:14px;">Solicitado em mulheres em idade fértil antes de procedimentos eletivos, já que anestésicos e exames de imagem podem representar risco para uma gestação não identificada. Resultado positivo altera completamente o planejamento anestésico/cirúrgico.</p>
+  `},
+]);
+
+/* ============ POP - GUIA RÁPIDO ============ */
+const popData = [
+  {cat:'Antes da cirurgia', items:[
+    {title:'Conferência à beira do leito', urgent:false, tags:'checklist preparo pre-operatorio exames', link:{sec:'sec-2', label:'Ver Checklist OMS completo'},
+     body:['Identificação (nome + registro) e pulseira','Consentimento informado assinado','Alergias conhecidas registradas','Jejum confirmado','Retirada de próteses/joias/esmalte (se indicado)','Exames obrigatórios disponíveis (ex: ECG para >40 anos)','Glicemia e eletrólitos (K+) conferidos, se aplicável','Acesso venoso funcionante']},
+    {title:'Exames pré-operatórios — o que checar rápido', urgent:false, tags:'exames hemograma glicemia eletrolitos creatinina ecg coagulograma', link:{sec:'sec-11', label:'Ver módulo completo de Exames Pré-Operatórios'},
+     body:['Hb/Ht: paciente anêmico? menor reserva para sangramento','K+: fora de 3,5–5,0 = risco de arritmia na anestesia','Glicemia: hiper (≥126) piora cicatrização; hipo (<70) é risco imediato','Creatinina alta: cuidado com metabolização de fármacos','Coagulograma alterado ou uso de anticoagulante: comunicar antes de liberar','ECG presente para >40 anos ou fator de risco cardíaco?']},
+    {title:'Sign In — antes da indução', urgent:false, tags:'checklist oms sign in anestesia', link:{sec:'sec-2', label:'Ver Checklist OMS completo'},
+     body:['Confirmar identidade, procedimento e local','Confirmar consentimento assinado','Confirmar alergias','Avaliar via aérea / risco de aspiração','Checar equipamentos e monitorização anestésica']},
+  ]},
+  {cat:'Sala cirúrgica', items:[
+    {title:'Time Out — antes da incisão', urgent:false, tags:'checklist oms time out pausa', link:{sec:'sec-2', label:'Ver Checklist OMS completo'},
+     body:['Toda a equipe se apresenta','Confirmar em voz alta: paciente, procedimento, local','Antibiótico profilático administrado (se indicado)','Riscos previstos comunicados pela equipe','Disponibilidade dos exames confirmada']},
+    {title:'Placa dispersiva do bisturi elétrico', urgent:true, tags:'bisturi eletrocirurgia placa dispersiva queimadura', link:{sec:'sec-1', label:'Ver Centro Cirúrgico & Equipe'},
+     body:['NUNCA colocar sobre cicatriz, prótese metálica ou proeminência óssea','Área com massa muscular, seca, sem pelos em excesso','Contato pele-placa completo (sem dobras/bolhas)','Evitar contato do paciente com metais durante o uso','Checar cabos e conexões antes de ligar']},
+    {title:'Posicionamento do paciente', urgent:false, tags:'posicionamento coxim nervo fibular pressao', link:{sec:'sec-3', label:'Ver módulo de Anestesia (posicionamento)'},
+     body:['Coxins nas áreas de pressão (atenção à cabeça da fíbula)','Evitar compressão direta sobre o nervo fibular comum','Manter alinhamento corporal','Reavaliar posicionamento em cirurgias longas','Perneiras: posicionar as duas pernas juntas e simultaneamente (litotomia)']},
+    {title:'Contagem de compressas/instrumentais', urgent:true, tags:'contagem compressas instrumentos agulhas sign out', link:{sec:'sec-2', label:'Ver Checklist OMS completo'},
+     body:['Contar ANTES de abrir e ANTES de fechar a cavidade','Contagem feita por 2 pessoas (circulante + instrumentador)','Se contagem não bater: parar, procurar (inclusive lixo/campos), comunicar cirurgião imediatamente','Nunca liberar o fechamento só por suposição — se não achar, considerar RX antes de fechar']},
+    {title:'Sign Out — antes de sair da sala', urgent:false, tags:'checklist oms sign out saida', link:{sec:'sec-2', label:'Ver Checklist OMS completo'},
+     body:['Procedimento realizado registrado','Contagem de instrumentos/compressas/agulhas conferida e correta','Identificação de peças para anatomopatológico','Problemas ocorridos registrados','Plano de cuidados pós-operatórios definido e comunicado']},
+  ]},
+  {cat:'Emergências — resposta imediata', items:[
+    {title:'Laringoespasmo', urgent:true, tags:'laringoespasmo via aerea obstrucao emergencia', link:{sec:'sec-4', label:'Ver Emergências Anestésicas'},
+     body:['Reconhecer obstrução rapidamente','Disponibilizar O2 e material de aspiração','Ter material de via aérea pronto','Evitar novos estímulos sonoros/táteis','Auxiliar a equipe na conduta imediata']},
+    {title:'Hipertermia Maligna', urgent:true, tags:'hipertermia maligna dantroleno emergencia sevoflurano', link:{sec:'sec-4', label:'Ver Emergências Anestésicas'},
+     body:['1. Suspender agente inalatório desencadeante','2. Iniciar resfriamento ativo','3. Preparar e administrar Dantroleno (único antídoto)','4. O2 a 100%, monitorização contínua','5. Tratar hipercalemia, acidose e arritmias conforme protocolo','Sinal de alerta precoce: EtCO2 subindo rápido na capnografia']},
+    {title:'Hemorragia / choque hipovolêmico', urgent:true, tags:'hemorragia choque sangramento hipotensao', link:{sec:'sec-6', label:'Ver Pós-Operatório'},
+     body:['Acionar equipe imediatamente','Monitorizar PA, FC, FR, SpO2 continuamente','Garantir/manter acesso venoso calibroso','Administrar O2 e fluidos/hemoderivados conforme prescrição','Controlar diurese e balanço hídrico']},
+    {title:'Evisceração', urgent:true, tags:'evisceracao vísceras ferida emergencia', link:{sec:'sec-6', label:'Ver Pós-Operatório (caso completo + SBAR)'},
+     body:['NUNCA recolocar a víscera exposta','Cobrir com compressa estéril umedecida em SF 0,9%','Manter paciente em jejum','Acionar equipe médica imediatamente','Monitorizar sinais de instabilidade (PA, FC)']},
+  ]},
+  {cat:'Recuperação (SRPA)', items:[
+    {title:'Recepção do paciente na SRPA', urgent:false, tags:'srpa recepcao recuperacao pos anestesica', link:{sec:'sec-5', label:'Ver SRPA & Aldrete-Kroulik'},
+     body:['Via aérea e respiração primeiro (SpO2, FR, permeabilidade)','Circulação (PA, FC)','Nível de consciência','Dor e náusea/vômito','Temperatura','Aplicar Índice de Aldrete-Kroulik']},
+    {title:'Critérios de alta da SRPA', urgent:false, tags:'alta srpa aldrete criterios', link:{sec:'sec-5', label:'Ver calculadora de Aldrete-Kroulik'},
+     body:['Aldrete-Kroulik ≥8 (Anestesiologia/Pós-Op) ou ≥9 (SRPA) — suas aulas divergem, confirme com a professora','Paciente clinicamente estável','Dor e náusea controladas','Sinais vitais dentro da normalidade','SpO₂ com pontuação 0 ou 1 NÃO deve receber alta, mesmo com boa pontuação total']},
+    {title:'Sinal de alerta que não pode passar batido', urgent:true, tags:'alerta consciencia spo2 fr srpa', link:{sec:'sec-5', label:'Ver SRPA & Aldrete-Kroulik'},
+     body:['Consciência reduzida + FR baixa OU SpO2 baixa = investigar imediatamente','Não atribuir automaticamente só ao efeito residual da anestesia']},
+  ]},
+];
+
+function renderPop(filter=''){
+  const container = document.getElementById('pop-container');
+  container.innerHTML = '';
+  const f = filter.trim().toLowerCase();
+  popData.forEach(group=>{
+    const matching = group.items.filter(it => !f || (it.title+' '+it.tags+' '+it.body.join(' ')).toLowerCase().includes(f));
+    if(matching.length===0) return;
+    const catDiv = document.createElement('div');
+    catDiv.className = 'pop-cat';
+    const grid = document.createElement('div');
+    grid.className = 'pop-grid';
+    matching.forEach(it=>{
+      const card = document.createElement('div');
+      card.className = 'pop-card' + (it.urgent ? ' urgent' : '');
+      card.innerHTML = `<h4><span class="pop-tag">${it.urgent?'urgência':'rotina'}</span>${it.title}</h4>
+        <ol>${it.body.map(b=>`<li>${b}</li>`).join('')}</ol>
+        ${it.link ? `<button class="pop-link-btn" data-target="${it.link.sec}">${it.link.label} →</button>` : ''}`;
+      grid.appendChild(card);
+    });
+    catDiv.innerHTML = `<h3>${group.cat}</h3>`;
+    catDiv.appendChild(grid);
+    container.appendChild(catDiv);
+  });
+  if(container.innerHTML===''){
+    container.innerHTML = '<p style="color:var(--ink-soft); font-size:14px;">Nada encontrado — tenta outro termo.</p>';
+  }
+  container.querySelectorAll('.pop-link-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const targetId = btn.dataset.target;
+      const navBtns = Array.from(document.querySelectorAll('.navlist button'));
+      const idx = sections.findIndex(s=>s.id===targetId);
+      showSection(targetId, navBtns[idx]);
+    });
+  });
+}
+renderPop();
+document.getElementById('pop-search').addEventListener('input', (e)=>renderPop(e.target.value));
+
+/* ============ QUIZ removido a pedido do usuário ============ */
+</script>
+</body>
+</html>
